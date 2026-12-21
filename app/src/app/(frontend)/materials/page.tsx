@@ -29,6 +29,7 @@ type SearchParams = {
   tier?: string
   stock?: string
   batch?: string
+  func?: string
   sort?: string
   view?: string
   page?: string
@@ -66,6 +67,7 @@ export default async function MaterialsPage(props: {
   const tier = isTier(searchParams.tier) ? searchParams.tier : ''
   const stock = isStock(searchParams.stock) ? searchParams.stock : ''
   const batch = (searchParams.batch || '').trim()
+  const func = (searchParams.func || '').trim()
   const sort: SortValue = isSort(searchParams.sort) ? searchParams.sort : 'stock'
   const view = searchParams.view === 'cards' ? 'cards' : 'table'
   const page = Math.max(1, Number.parseInt(searchParams.page || '1', 10) || 1)
@@ -79,6 +81,7 @@ export default async function MaterialsPage(props: {
   if (tier) where.tier = { equals: tier }
   if (stock) where.stockStatus = { equals: stock }
   if (batch) where.batch = { equals: batch }
+  if (func) where.functionalCategory = { equals: func }
   if (query) {
     where.or = [
       { model: { like: query } },
@@ -123,6 +126,14 @@ export default async function MaterialsPage(props: {
     ),
   ].sort()
 
+  const functionalCategories = [
+    ...new Set(
+      allMaterials.docs
+        .map((doc) => (doc as unknown as { functionalCategory?: string }).functionalCategory || '')
+        .filter(Boolean),
+    ),
+  ].sort()
+
   const brands = [...new Set(allMaterials.docs.map((doc) => doc.brand).filter(Boolean))] as string[]
   const packages = [...new Set(allMaterials.docs.map((doc) => doc.package).filter(Boolean))] as string[]
 
@@ -135,6 +146,7 @@ export default async function MaterialsPage(props: {
       tier,
       stock,
       batch,
+      func,
       sort,
       view,
       page,
@@ -249,6 +261,19 @@ export default async function MaterialsPage(props: {
                 </option>
               ))}
             </select>
+            <select
+              className="select-sm"
+              name="func"
+              defaultValue={func}
+              aria-label="功能分类"
+            >
+              <option value="">全部功能分类</option>
+              {functionalCategories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
             <button className="btn btn-brand btn-sm" type="submit">
               应用筛选
             </button>
@@ -287,6 +312,7 @@ export default async function MaterialsPage(props: {
             <input type="hidden" name="tier" value={tier} />
             <input type="hidden" name="stock" value={stock} />
             <input type="hidden" name="batch" value={batch} />
+            <input type="hidden" name="func" value={func} />
             <input type="hidden" name="view" value={view} />
             <select className="select-sm" name="sort" defaultValue={sort} aria-label="排序">
               {SORT_OPTIONS.map((option) => (
@@ -335,13 +361,16 @@ export default async function MaterialsPage(props: {
               {result.docs.map((material) => {
                 const row = material as unknown as MaterialCardData & {
                   batch?: string
+                  functionalCategory?: string
                   description?: string | null
                   specs?: Array<{ label: string; value: string }>
                 }
                 const categoryLabel =
                   CATEGORY_LABELS[row.category as keyof typeof CATEGORY_LABELS] || '—'
                 const functionalLabel =
-                  row.specs?.find((spec) => spec.label === '功能分类')?.value || ''
+                  row.functionalCategory ||
+                  row.specs?.find((spec) => spec.label === '功能分类')?.value ||
+                  ''
                 return (
                   <tr key={row.id}>
                     <td>

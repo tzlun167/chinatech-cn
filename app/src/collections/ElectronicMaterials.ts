@@ -158,6 +158,16 @@ export const ElectronicMaterials: CollectionConfig = {
       admin: { description: '例：11/06 原庫存、11/09 新增。用於前台批次篩選。' },
     },
     {
+      name: 'functionalCategory',
+      type: 'text',
+      label: '功能分類',
+      index: true,
+      admin: {
+        description:
+          '對齊庫存台账的功能分類（BMS 前端／充電管理／電池保護／電池監控／電池計量／電源控制／電源管理 IC 等），用於前台篩選與表格欄。',
+      },
+    },
+    {
       name: 'description',
       type: 'textarea',
       label: '物料說明',
