@@ -3,13 +3,14 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 import { getPayloadClient } from '@/lib/payload'
+import type { Where } from 'payload'
 import { ProductCard, type ProductCardData } from '@/components/ProductCard'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: '产品',
-  description: '测试与量测仪器产品型录：电源、电子负载、频谱分析仪、信号发生器、EMC 测试系统等。',
+  title: '仪器',
+  description: '测试与量测仪器型录：电源、电子负载、频谱分析仪、信号发生器、EMC 测试系统等。',
 }
 
 const PAGE_SIZE = 12
@@ -63,7 +64,7 @@ export default async function ProductsPage(props: {
     }
   }
 
-  const where: Record<string, unknown> = { status: { equals: 'published' } }
+  const where: Where = { status: { equals: 'published' } }
   if (categoryId) where.categories = { in: [categoryId] }
   if (brandId) where.brand = { equals: brandId }
   if (q) {
@@ -98,17 +99,17 @@ export default async function ProductsPage(props: {
   return (
     <div className="wrap">
       <div className="breadcrumb">
-        <Link href="/">首页</Link> / 产品
+        <Link href="/">首页</Link> / 仪器
       </div>
 
       <div className="section-head">
         <h2>
-          {[activeBrandLabel, activeCatLabel].filter(Boolean).join(' · ') || '全部产品'}
+          {[activeBrandLabel, activeCatLabel].filter(Boolean).join(' · ') || '全部仪器'}
         </h2>
         <p>
           {q ? `搜索「${q}」：` : ''}
           共 {result.totalDocs} 项
-          {result.totalPages > 1 ? `（第 ${result.page} / ${result.totalPages} 页）` : ''}
+          {result.totalPages > 1 ? `（第 ${result.page ?? 1} / ${result.totalPages} 页）` : ''}
         </p>
       </div>
 
@@ -146,7 +147,7 @@ export default async function ProductsPage(props: {
         </div>
       ) : (
         <div className="empty-state">
-          没有符合条件的产品。
+          没有符合条件的仪器。
           <br />
           <Link className="more-link" href="/products">
             清除筛选
@@ -157,10 +158,10 @@ export default async function ProductsPage(props: {
       {result.totalPages > 1 ? (
         <nav className="pagination" aria-label="分页">
           {result.hasPrevPage ? (
-            <Link href={buildHref({ page: result.page - 1 })}>上一页</Link>
+            <Link href={buildHref({ page: (result.page ?? 1) - 1 })}>上一页</Link>
           ) : null}
           {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((n) =>
-            n === result.page ? (
+            n === (result.page ?? 1) ? (
               <span key={n} className="current">
                 {n}
               </span>
@@ -171,7 +172,7 @@ export default async function ProductsPage(props: {
             ),
           )}
           {result.hasNextPage ? (
-            <Link href={buildHref({ page: result.page + 1 })}>下一页</Link>
+            <Link href={buildHref({ page: (result.page ?? 1) + 1 })}>下一页</Link>
           ) : null}
         </nav>
       ) : null}

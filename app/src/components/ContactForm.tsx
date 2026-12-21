@@ -44,11 +44,11 @@ export function ContactForm() {
       umami?.track('contact_submit')
 
       setStatus('ok')
-      setMessage('已收到您的讯息，我们将尽快与您联系。')
+      setMessage('已收到您的信息，我们将尽快与您联系。')
       form.reset()
     } catch (err) {
       setStatus('error')
-      setMessage(`送出失败：${(err as Error).message}`)
+      setMessage(`提交失败：${(err as Error).message}`)
     }
   }
 
@@ -90,7 +90,7 @@ export function ContactForm() {
       </div>
       <p style={{ marginTop: 16 }}>
         <button className="btn btn-brand" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? '送出中…' : '送出留言'}
+          {status === 'sending' ? '提交中…' : '提交留言'}
         </button>
       </p>
       {status === 'error' ? <p style={{ color: '#b03a2e' }}>{message}</p> : null}

@@ -40,7 +40,7 @@ async function loadProduct(rawSlug: string) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params
   const p = await loadProduct(slug)
-  if (!p) return { title: '产品' }
+  if (!p) return { title: '仪器' }
   return {
     title: p.seo?.title || p.name,
     description: p.seo?.description || p.summary || undefined,
@@ -73,7 +73,7 @@ export default async function ProductDetailPage(props: Props) {
   if (product.relatedProducts?.length) {
     related = product.relatedProducts.filter(
       (r) => typeof r === 'object',
-    ) as Array<Record<string, unknown>>
+    ) as unknown as Array<Record<string, unknown>>
   } else {
     const catIds = (product.categories || [])
       .map((c) => (typeof c === 'object' ? c?.id : c))
@@ -113,7 +113,7 @@ export default async function ProductDetailPage(props: Props) {
       />
 
       <div className="breadcrumb">
-        <Link href="/">首页</Link> / <Link href="/products">产品</Link> /{' '}
+        <Link href="/">首页</Link> / <Link href="/products">仪器</Link> /{' '}
         {product.name}
       </div>
 
@@ -179,7 +179,7 @@ export default async function ProductDetailPage(props: Props) {
             </div>
           ) : (
             <div className="notice notice-warn" style={{ marginTop: 22 }}>
-              ⚠️ 此产品尚无详细描述（旧站亦为空白），待补充。
+              ⚠️ 此仪器尚无详细描述（旧站亦为空白），待补充。
             </div>
           )}
 
@@ -219,7 +219,7 @@ export default async function ProductDetailPage(props: Props) {
       {related.length ? (
         <section className="section">
           <div className="section-head">
-            <h2>相关产品</h2>
+            <h2>相关仪器</h2>
           </div>
           <div className="product-grid">
             {related.slice(0, 4).map((r) => (

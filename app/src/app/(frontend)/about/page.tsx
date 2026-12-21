@@ -7,7 +7,7 @@ import { SITE } from '@/lib/payload'
 export const metadata: Metadata = {
   title: '关于我们',
   description:
-    '上海优电电子科技有限公司成立於 2005 年，是台湾中仪科技股份有限公司设立於上海的分公司，从事测试与量测仪器设备及电子零件的销售。',
+    '上海优电电子科技有限公司成立于 2005 年，是台湾中仪科技股份有限公司设立于上海的分公司，从事测试与量测仪器设备及电子零件的销售。',
 }
 
 const PRODUCT_TYPES = [
@@ -48,8 +48,8 @@ export default function AboutPage() {
 
       <div className="prose">
         <p>
-          【{SITE.name}】成立於 2005 年，是{SITE.parent}
-          【Chinatech Corporation】设立於上海的分公司，从事测试与量测仪器设备以及电子零件的销售。
+          【{SITE.name}】成立于 2005 年，是{SITE.parent}
+          【Chinatech Corporation】设立于上海的分公司，从事测试与量测仪器设备以及电子零件的销售。
           主要代理和经销美国、英国、瑞士、中国、台湾地区等国际知名的高精密电子量测仪器和系统。
         </p>
         <p>
@@ -57,8 +57,8 @@ export default function AboutPage() {
           ACCORDANCE 等。
         </p>
 
-        <h2>产品类型</h2>
-        <p>产品类型包括：</p>
+        <h2>仪器类型</h2>
+        <p>仪器类型包括：</p>
         <ul>
           {PRODUCT_TYPES.map((t) => (
             <li key={t}>{t}</li>
@@ -90,7 +90,7 @@ export default function AboutPage() {
 
         <p style={{ marginTop: 28 }}>
           <Link className="btn btn-brand" href="/products">
-            浏览产品
+            浏览仪器
           </Link>
         </p>
       </div>

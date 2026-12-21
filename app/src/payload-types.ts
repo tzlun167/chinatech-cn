@@ -74,6 +74,7 @@ export interface Config {
     products: Product;
     pages: Page;
     inquiries: Inquiry;
+    'electronic-materials': ElectronicMaterial;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    'electronic-materials': ElectronicMaterialsSelect<false> | ElectronicMaterialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -452,7 +454,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * 商品詢價表單紀錄。
+ * 儀器與電子原料的詢價記錄。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries".
@@ -464,14 +466,73 @@ export interface Inquiry {
   phone?: string | null;
   company?: string | null;
   /**
-   * 由商品頁自動帶入。
+   * 由儀器頁面自動帶入。
    */
   product?: (number | null) | Product;
+  /**
+   * 由電子原料頁面自動帶入。
+   */
+  material?: (number | null) | ElectronicMaterial;
+  /**
+   * 電子原料詢價時填寫。
+   */
+  quantity?: string | null;
+  /**
+   * 例如：2 週內。
+   */
+  leadTime?: string | null;
   message: string;
   source?: string | null;
   status: 'new' | 'replied' | 'closed';
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * 庫存特賣的 IC 與電子元器件，支援型號檢索、庫存數量與詢價。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "electronic-materials".
+ */
+export interface ElectronicMaterial {
+  id: number;
+  model: string;
+  /**
+   * 留空會由型號自動產生。
+   */
+  slug: string;
+  brand: string;
+  category: 'ic' | 'discrete' | 'passive' | 'connector' | 'sensor';
+  package: string;
+  tier: 'high' | 'medium' | 'low';
+  tierRank?: number | null;
+  stockQuantity: number;
+  stockStatus: 'sufficient' | 'medium' | 'low';
+  description: string;
+  specs?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 建議上傳正面、背面與絲印特寫。
+   */
+  images?: (number | Media)[] | null;
+  datasheet?: (number | null) | Media;
+  /**
+   * 留空則按品牌與品類自動推薦。
+   */
+  relatedMaterials?: (number | ElectronicMaterial)[] | null;
+  /**
+   * 數字越小越靠前。
+   */
+  hotRank: number;
+  status: 'draft' | 'published';
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -524,6 +585,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'inquiries';
         value: number | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'electronic-materials';
+        value: number | ElectronicMaterial;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -802,11 +867,46 @@ export interface InquiriesSelect<T extends boolean = true> {
   phone?: T;
   company?: T;
   product?: T;
+  material?: T;
+  quantity?: T;
+  leadTime?: T;
   message?: T;
   source?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "electronic-materials_select".
+ */
+export interface ElectronicMaterialsSelect<T extends boolean = true> {
+  model?: T;
+  slug?: T;
+  brand?: T;
+  category?: T;
+  package?: T;
+  tier?: T;
+  tierRank?: T;
+  stockQuantity?: T;
+  stockStatus?: T;
+  description?: T;
+  specs?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  images?: T;
+  datasheet?: T;
+  relatedMaterials?: T;
+  hotRank?: T;
+  status?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

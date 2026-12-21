@@ -13,8 +13,8 @@ export const Inquiries: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: '內容',
-    defaultColumns: ['name', 'email', 'product', 'status', 'createdAt'],
-    description: '商品詢價表單紀錄。',
+    defaultColumns: ['name', 'email', 'product', 'material', 'status', 'createdAt'],
+    description: '儀器與電子原料的詢價記錄。',
   },
   access: {
     // 任何人可送出（create）；僅登入者可讀取
@@ -50,8 +50,27 @@ export const Inquiries: CollectionConfig = {
       name: 'product',
       type: 'relationship',
       relationTo: 'products',
-      label: '詢問商品',
-      admin: { description: '由商品頁自動帶入。' },
+      label: '詢問儀器',
+      admin: { description: '由儀器頁面自動帶入。' },
+    },
+    {
+      name: 'material',
+      type: 'relationship',
+      relationTo: 'electronic-materials',
+      label: '詢問電子原料',
+      admin: { description: '由電子原料頁面自動帶入。' },
+    },
+    {
+      name: 'quantity',
+      type: 'text',
+      label: '需求數量',
+      admin: { description: '電子原料詢價時填寫。' },
+    },
+    {
+      name: 'leadTime',
+      type: 'text',
+      label: '期望交期',
+      admin: { description: '例如：2 週內。' },
     },
     {
       name: 'message',

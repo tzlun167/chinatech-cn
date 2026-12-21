@@ -3,22 +3,31 @@ import React from 'react'
 
 import { getPayloadClient, SITE } from '@/lib/payload'
 import { ProductCard, type ProductCardData } from '@/components/ProductCard'
+import { MaterialCard, type MaterialCardData } from '@/components/MaterialCard'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
 
-  const [featured, brandCount, productCount] = await Promise.all([
+  const [featured, brandCount, productCount, materialCount, featuredMaterials] = await Promise.all([
     payload.find({
       collection: 'products',
       where: { status: { equals: 'published' } },
-      limit: 8,
+      limit: 4,
       sort: 'sortOrder',
       depth: 2,
     }),
-    payload.count({ collection: 'brands' }),
-    payload.count({ collection: 'products' }),
+    payload.count({ collection: 'brands', where: { status: { equals: 'active' } } }),
+    payload.count({ collection: 'products', where: { status: { equals: 'published' } } }),
+    payload.count({ collection: 'electronic-materials', where: { status: { equals: 'published' } } }),
+    payload.find({
+      collection: 'electronic-materials',
+      where: { status: { equals: 'published' } },
+      limit: 4,
+      sort: 'hotRank',
+      depth: 1,
+    }),
   ])
 
   return (
@@ -27,7 +36,7 @@ export default async function HomePage() {
         <div className="wrap">
           <h1>高精密电子量测仪器与系统</h1>
           <p>
-            {SITE.name}成立於 2005 年，為{SITE.parent}设立於上海的分公司，
+            {SITE.name}成立于 2005 年，为{SITE.parent}设立于上海的分公司，
             从事测试与量测仪器设备以及电子零件的销售。
           </p>
           <p>
@@ -36,10 +45,10 @@ export default async function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="btn btn-primary" href="/products">
-              浏览产品
+              浏览仪器
             </Link>
-            <Link className="btn btn-ghost" href="/contact">
-              联系我们
+            <Link className="btn btn-ghost" href="/materials">
+              电子原料现货 →
             </Link>
           </div>
 
@@ -49,7 +58,7 @@ export default async function HomePage() {
                 {productCount.totalDocs}
                 <em>项</em>
               </b>
-              <span>在售产品</span>
+              <span>在售仪器</span>
             </div>
             <div className="hero-stat">
               <b>
@@ -57,6 +66,13 @@ export default async function HomePage() {
                 <em>个</em>
               </b>
               <span>代理品牌</span>
+            </div>
+            <div className="hero-stat">
+              <b>
+                {materialCount.totalDocs}
+                <em>个</em>
+              </b>
+              <span>电子原料型号</span>
             </div>
             <div className="hero-stat">
               <b>
@@ -88,6 +104,10 @@ export default async function HomePage() {
               <h3>售后服务</h3>
               <p>安装调整测试、定期校正、维修产品，中港台分销商与客户支援</p>
             </div>
+            <div className="info-card">
+              <h3>电子原料现货</h3>
+              <p>IC 与元器件库存现货，型号持续更新，支持样品与规格书，询价确认</p>
+            </div>
           </div>
         </div>
       </section>
@@ -96,10 +116,10 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head section-head-row">
             <div>
-              <span className="eyebrow">Products</span>
-              <h2>产品</h2>
+              <span className="eyebrow">Instruments</span>
+              <h2>仪器</h2>
               <p>
-                目前收录 {productCount.totalDocs} 项产品，涵盖 {brandCount.totalDocs}{' '}
+                目前收录 {productCount.totalDocs} 项仪器，涵盖 {brandCount.totalDocs}{' '}
                 个代理品牌。
               </p>
             </div>
@@ -116,7 +136,37 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="notice notice-warn">
-              ⚠️ 尚无已发布的产品。请至後台「商品」将草稿状态改为「已发佈」，商品即会出现在此处。
+              ⚠️ 尚无已发布的仪器。请至后台「仪器」将草稿状态改为「已发布」，仪器即会出现在此处。
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="wrap">
+          <div className="section-head section-head-row">
+            <div>
+              <span className="eyebrow">Electronic Materials</span>
+              <h2>电子原料 · 库存特卖</h2>
+              <p>IC 与电子元器件现货，型号持续更新，询价确认交期。</p>
+            </div>
+            <Link className="more-link" href="/materials">
+              查看全部电子原料 →
+            </Link>
+          </div>
+
+          {featuredMaterials.docs.length > 0 ? (
+            <div className="product-grid">
+              {featuredMaterials.docs.map((material) => (
+                <MaterialCard
+                  key={material.id}
+                  material={material as unknown as MaterialCardData}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="notice notice-warn">
+              暂无已发布的电子原料。请至后台「电子原料」新增物料并将状态改为「已发布」。
             </div>
           )}
         </div>

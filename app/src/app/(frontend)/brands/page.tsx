@@ -55,10 +55,10 @@ export default async function BrandsPage() {
               <div className="count">
                 {counts[i].totalDocs > 0 ? (
                   <Link className="more-link" href={`/products?brand=${b.slug}`}>
-                    查看 {counts[i].totalDocs} 项产品 →
+                    查看 {counts[i].totalDocs} 项仪器 →
                   </Link>
                 ) : (
-                  '暂无上架产品'
+                  '暂无上架仪器'
                 )}
               </div>
             </div>

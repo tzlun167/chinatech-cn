@@ -13,9 +13,16 @@ import { Categories } from './collections/Categories'
 import { Products } from './collections/Products'
 import { Pages } from './collections/Pages'
 import { Inquiries } from './collections/Inquiries'
+import { ElectronicMaterials } from './collections/ElectronicMaterials'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+// 對外網址用於 CORS／CSRF；同時保留本機維護入口，避免 localhost 請求被擋。
+const allowedOrigins = [
+  ...new Set([serverURL, 'http://localhost:3000', 'http://127.0.0.1:3000']),
+]
 
 export default buildConfig({
   admin: {
@@ -29,10 +36,20 @@ export default buildConfig({
   },
   // 後台介面語系（繁體中文）；使用者可在後台自行切換
   i18n: {
-    supportedLanguages: { zhTw },
-    fallbackLanguage: 'zhTw',
+    // Payload 的語系鍵為 BCP 47 格式（zh-TW），套件匯出名為 zhTw。
+    supportedLanguages: { 'zh-TW': zhTw },
+    fallbackLanguage: 'zh-TW',
   },
-  collections: [Users, Media, Brands, Categories, Products, Pages, Inquiries],
+  collections: [
+    Users,
+    Media,
+    Brands,
+    Categories,
+    Products,
+    Pages,
+    Inquiries,
+    ElectronicMaterials,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -44,7 +61,7 @@ export default buildConfig({
     },
   }),
   sharp,
-  cors: [process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3300'],
-  csrf: [process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3300'],
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   plugins: [],
 })

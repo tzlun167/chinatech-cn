@@ -2,20 +2,23 @@ import React from 'react'
 import Link from 'next/link'
 import './styles.css'
 import { Analytics } from '@/components/Analytics'
+import { ContactEmail } from '@/components/ContactEmail'
+import { HeaderSearch } from '@/components/HeaderSearch'
 
 export const metadata = {
   title: {
-    default: '上海優電電子科技有限公司 — 測試與量測儀器',
-    template: '%s — 上海優電 CTS',
+    default: '上海优电电子科技有限公司 — 测试与量测仪器',
+    template: '%s — 上海优电 CTS',
   },
   description:
-    '上海優電電子科技有限公司（Chinatech Corporation 上海分公司）成立於 2005 年，代理與經銷美國、英國、瑞士、中國、台灣地區的高精密電子量測儀器與系統。',
+    '上海优电电子科技有限公司（Chinatech Corporation 上海分公司）成立于 2005 年，代理与经销美国、英国、瑞士、中国、台湾地区的高精密电子量测仪器与系统。',
 }
 
 const NAV = [
   { href: '/about', label: '关于我们' },
   { href: '/brands', label: '品牌' },
-  { href: '/products', label: '产品' },
+  { href: '/products', label: '仪器' },
+  { href: '/materials', label: '电子原料' },
   { href: '/contact', label: '联系方式' },
 ]
 
@@ -36,17 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               ))}
             </nav>
-            <form className="header-search" action="/products" method="get">
-              <input
-                type="search"
-                name="q"
-                placeholder="搜索商品 / 型号"
-                aria-label="搜索商品"
-              />
-              <button type="submit" aria-label="搜索">
-                搜索
-              </button>
-            </form>
+            <HeaderSearch />
           </div>
         </header>
 
@@ -59,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p>
                 台湾中仪科技股份有限公司（Chinatech Corporation）上海分公司
                 <br />
-                成立於 2005 年
+                成立于 2005 年
               </p>
             </div>
             <div>
@@ -67,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p>
                 电话：021-58133801
                 <br />
-                邮箱：frank@chinatech.com.tw
+                邮箱：<ContactEmail />
               </p>
             </div>
             <div>

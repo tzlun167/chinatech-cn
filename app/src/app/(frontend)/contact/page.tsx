@@ -19,7 +19,7 @@ export default function ContactPage() {
 
       <div className="section-head">
         <h2>联系方式</h2>
-        <p>欢迎来电或填写下方表单，我们将尽快回覆。</p>
+        <p>欢迎来电或填写下方表单，我们将尽快回复。</p>
       </div>
 
       <div className="info-grid" style={{ marginBottom: 42 }}>
