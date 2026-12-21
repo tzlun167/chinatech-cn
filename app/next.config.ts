@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // 隱藏左下角 Next.js 開發工具浮層，避免遮住 Payload 後台的登出按鈕。
+  devIndicators: false,
   // ⚠️ dev 模式必要：Next.js 預設【封鎖跨來源請求】對 dev 資源的存取。
   // 透過 cloudflared quick tunnel 等外部網域瀏覽時，JS/CSS 會被 403 擋掉
   // → 頁面變成全黑（標題正常但無畫面）。

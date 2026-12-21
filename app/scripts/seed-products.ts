@@ -183,7 +183,7 @@ for (const [key, def] of Object.entries(BRANDS)) {
   } else {
     const created = await payload.create({
       collection: 'brands',
-      data: { name: def.name, slug: key, country: def.country },
+      data: { name: def.name, slug: key, ...(def.country ? { country: def.country } : {}) } as never,
     })
     brandIdByKey.set(key, created.id as number)
   }
@@ -261,7 +261,7 @@ for (const [title, data] of Object.entries(raw)) {
     }
   }
 
-  const payloadData = {
+  const payloadData: Record<string, unknown> = {
     name: parsed.name,
     ...(parsed.model ? { model: parsed.model } : {}),
     slug,
@@ -289,11 +289,11 @@ for (const [title, data] of Object.entries(raw)) {
     await payload.update({
       collection: 'products',
       id: existing.docs[0].id,
-      data: payloadData,
+      data: payloadData as never,
     })
     updated++
   } else {
-    await payload.create({ collection: 'products', data: payloadData })
+    await payload.create({ collection: 'products', data: payloadData as never })
     created++
   }
 }
