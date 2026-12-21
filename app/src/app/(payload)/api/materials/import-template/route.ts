@@ -1,4 +1,4 @@
-import { APIError, getPayload } from 'payload'
+import { getPayload } from 'payload'
 import * as XLSX from 'xlsx'
 
 import config from '@payload-config'
@@ -33,7 +33,7 @@ export async function GET() {
   // 需登入（任何後台使用者）才能下載
   const { user } = await payload.auth({ headers: new Headers() })
   if (!user) {
-    throw new APIError('未登入或登入已過期', 401)
+    return Response.json({ message: '未登入或登入已過期' }, { status: 401 })
   }
 
   // 從資料庫抓真實資料當示例（最多 15 筆）
