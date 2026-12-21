@@ -1,0 +1,22 @@
+/* 呆滞物料真实库存数据 —— 由 DEMO.xlsx 自动解析生成，共 15 条 */
+var STOCK_ITEMS = [
+  {id:"BQ20Z655DBTR-R1", model:"BQ20Z655DBTR-R1", brand:"TI", category:"电池计量", package:"待补充", batch:"11/06 原庫存", stock:3627, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ20Z655DBTR-R1", orderCode:"BQ20Z655DBTR-R1（待核對）", desc:"Gas Gauge", note:"待核對", tags:[]},
+  {id:"BQ78350DBTR", model:"BQ78350DBTR", brand:"TI", category:"电池计量", package:"待补充", batch:"11/06 原庫存", stock:1173, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ78350DBTR", orderCode:"BQ78350DBTR", desc:"Gas Gauge & Batt. Management Controller", note:"", tags:[]},
+  {id:"BQ4050RSMR", model:"BQ4050RSMR", brand:"TI", category:"电池计量", package:"待补充", batch:"11/06 原庫存", stock:1500, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ4050RSMR", orderCode:"BQ4050RSMR", desc:"Gas Gauge", note:"", tags:[]},
+  {id:"LM5069MM-2NOPB", model:"LM5069MM-2/NOPB", brand:"TI", category:"电源控制", package:"待补充", batch:"11/06 原庫存", stock:1000, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"LM5069MM-2/NOPB", orderCode:"LM5069MM-2/NOPB", desc:"Positive Hot Swap Controller", note:"", tags:[]},
+  {id:"BQ34Z100PWR-G1", model:"BQ34Z100PWR-G1", brand:"TI", category:"电池计量", package:"待补充", batch:"11/06 原庫存", stock:14700, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ34Z100PWR-G1", orderCode:"BQ34Z100PWR-G1", desc:"Fuel Gauge", note:"", tags:[]},
+  {id:"BQ29412DCTRGHTI", model:"BQ29412DCTR", brand:"TI", category:"电池保护", package:"待补充", batch:"11/09 新增", stock:5300, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ29412DCTRGHTI", orderCode:"BQ29412DCTR（同 G4）", desc:"電池過壓保護", note:"同 G4", tags:[]},
+  {id:"BQ77908ADBTGHTI", model:"BQ77908ADBTR", brand:"TI", category:"电池保护", package:"待补充", batch:"11/09 新增", stock:1100, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ77908ADBTGHTI", orderCode:"BQ77908ADBTR / ADBT", desc:"多節鋰電精密保護器", note:"ADBT", tags:[]},
+  {id:"BQ76PL102RGTHTI", model:"BQ76PL102RGTT", brand:"TI", category:"电池监控", package:"待补充", batch:"11/09 新增", stock:1635, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ76PL102RGTHTI", orderCode:"BQ76PL102RGTT / RGTR", desc:"PowerLAN 電池監控", note:"RGTR", tags:[]},
+  {id:"BQ78PL116RGZHTI", model:"BQ78PL116RGZT", brand:"TI", category:"电源管理 IC", package:"待补充", batch:"11/09 新增", stock:1750, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ78PL116RGZHTI", orderCode:"BQ78PL116RGZT / RGZR", desc:"PowerPump 主控", note:"RGZR", tags:[]},
+  {id:"BQ24600RVAGHTI", model:"BQ24600RVAR", brand:"TI", category:"充电管理", package:"待补充", batch:"11/09 新增", stock:2600, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ24600RVAGHTI", orderCode:"BQ24600RVAR / RVAT", desc:"充電控制 IC", note:"RVAT", tags:[]},
+  {id:"BQ7694000DBTHTI", model:"BQ7694000DBTR", brand:"TI", category:"BMS 前端", package:"待补充", batch:"11/09 新增", stock:1550, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ7694000DBTHTI", orderCode:"BQ7694000DBTR / DBT", desc:"9–15 串 BMS 類比前端", note:"DBT", tags:[]},
+  {id:"LTC4020EUHGHLTC-SAG", model:"LTC4020EUHF#PBF", brand:"ADI", category:"充电管理", package:"待补充", batch:"11/16 追加", stock:4485, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"LTC4020EUHGHLTC-SAG", orderCode:"LTC4020EUHF#PBF（待核對）", desc:"55V 升降壓多化學充電控制器（ADI）", note:"待核對", tags:[]},
+  {id:"BQ294703DSGRGHTI", model:"BQ294703DSGR", brand:"TI", category:"电池保护", package:"待补充", batch:"11/16 追加", stock:6375, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ294703DSGRGHTI", orderCode:"BQ294703DSGR（DSGT 為小捲同元件）", desc:"2–4 串鋰電二級過壓保護", note:"DSGT 為小捲同元件", tags:[]},
+  {id:"BQ76200PWR", model:"BQ76200PWR", brand:"TI", category:"电池保护", package:"待补充", batch:"11/17 追加", stock:573, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ76200PWR", orderCode:"BQ76200PWR", desc:"100V 高側 NFET 電池保護驅動器", note:"", tags:[]},
+  {id:"BQ7693000DBTR", model:"BQ7693000DBTR", brand:"TI", category:"BMS 前端", package:"待补充", batch:"11/17 追加", stock:633, valueTier:"待评估", condition:"库存现货", tier:1, hot:false, stockCode:"BQ7693000DBTR", orderCode:"BQ7693000DBTR", desc:"6–10 串 BMS 類比前端（BQ76930）", note:"", tags:[]},
+];
+var CATEGORIES = ["BMS 前端", "充电管理", "电池保护", "电池监控", "电池计量", "电源控制", "电源管理 IC"];
+var BRANDS = ["TI", "ADI"];
+var PACKAGES = ["待补充"];
+var TIERS = ["待评估"];

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>呆滞物料 · 库存特卖 — 上海優電 CTS</title>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/inventory.css"/>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand-mark" href="index.html"><span class="brand-name">CTS</span><span class="brand-sub">上海优电电子科技</span></a>
+<nav class="site-nav">
+<a href="index.html">关于我们</a>
+<a href="#">品牌</a>
+<a href="#">产品</a>
+<a class="nav-inventory" href="inventory.html">呆滞物料</a>
+<a href="#contact">联系方式</a>
+</nav>
+<form class="header-search" action="inventory.html" method="get"><input type="search" placeholder="搜索型号 / 品牌" aria-label="搜索物料" name="q" id="headerSearch"/><button type="submit">搜索</button></form>
+</div></header>
+
+<section class="channel-hero"><div class="wrap">
+<div class="eyebrow">Inventory Clearance</div>
+<h1>呆滞物料 · 库存特卖</h1>
+<p>公司富余的 IC 与电子元器件现货，来源批次清晰、数量明确。型号持续更新，先到先得；量大可议。所有交易走询价确认。</p>
+<div class="channel-stats">
+<div class="channel-stat"><b id="statTotal">—</b><span>在库型号</span></div>
+<div class="channel-stat"><b id="statStock">—</b><span>库存合计 pcs</span></div>
+<div class="channel-stat"><b id="statBrands">—</b><span>覆盖品牌</span></div>
+<div class="channel-stat"><b id="statBatch">—</b><span>来源批次</span></div>
+</div>
+</div></section>
+
+<main class="wrap" style="padding-top:38px;padding-bottom:64px">
+<div class="breadcrumb"><a href="index.html">首页</a> / 呆滞物料</div>
+<div class="section-head-row" style="margin:18px 0 20px">
+<div><div class="eyebrow">All Inventory</div><h2 style="margin:0;font-size:22px">全部库存物料</h2></div>
+<div class="notice notice-warn" style="margin:0;padding:8px 14px;font-size:12.5px">演示站：数据取自库存台账 DEMO.xlsx（部分），询价表单不会真实发送</div>
+</div>
+
+<div class="filter-panel">
+<div class="filter-row">
+<span class="filter-label">功能</span>
+<button class="cat-chip chip-active" data-cat="全部">全部</button>
+</div>
+<div class="filter-row">
+<span class="filter-label">筛选</span>
+<select class="select-sm" id="fBrand"><option value="全部">全部品牌</option></select>
+<select class="select-sm" id="fBatch"><option value="全部">全部来源批次</option></select>
+<select class="select-sm" id="fStock"><option value="全部">全部库存量</option><option value="充足">≥5000 pcs</option><option value="中等">2000–4999 pcs</option><option value="少量">&lt;2000 pcs</option></select>
+</div>
+<div class="filter-row">
+<span class="filter-label">搜索</span>
+<input class="search-sm" type="search" id="fSearch" placeholder="输入型号 / 料号 / 品名关键词，如 BQ76930 或 电池"/>
+<select class="select-sm" id="fSort"><option value="stock">按库存量</option><option value="model">按型号</option><option value="brand">按品牌</option></select>
+<div class="view-toggle"><button class="view-btn view-active" data-view="table">表格</button><button class="view-btn" data-view="card">卡片</button></div>
+</div>
+</div>
+
+<div class="result-meta" id="resultMeta"></div>
+<div id="listRows"></div>
+<div class="pagination" id="pagination"></div>
+</main>
+
+<footer class="site-footer" id="contact"><div class="wrap footer-grid">
+<div><h4>上海优电电子科技有限公司</h4><p>台湾中仪科技股份有限公司（Chinatech Corporation）上海分公司<br/>成立於 2005 年</p></div>
+<div><h4>联系方式</h4><p>电话：021-58133801<br/>邮箱：sales@cts-sh.cn（演示）</p></div>
+<div><h4>地址</h4><p>上海市浦东新区康桥镇<br/>康桥东路 1258 弄 10 号厂房</p></div>
+</div><div class="wrap copyright">© 2026 CTS 上海优电电子科技有限公司 · 呆滞物料频道为演示原型</div></footer>
+
+<script src="assets/data.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('q');
+  if(q){document.getElementById('fSearch').value=q;}
+  document.getElementById('statTotal').textContent=STOCK_ITEMS.length;
+  document.getElementById('statStock').textContent=STOCK_ITEMS.reduce(function(s,x){return s+x.stock;},0).toLocaleString('zh-CN');
+  document.getElementById('statBrands').textContent=Object.keys(STOCK_ITEMS.reduce(function(a,x){a[x.brand]=1;return a;},{})).length;
+  document.getElementById('statBatch').textContent=Object.keys(STOCK_ITEMS.reduce(function(a,x){a[x.batch]=1;return a;},{})).length;
+  var catBox=document.querySelector('.filter-panel .filter-row');
+  CATEGORIES.forEach(function(c){var b=document.createElement('button');b.className='cat-chip';b.dataset.cat=c;b.textContent=c;catBox.appendChild(b);});
+  var bSel=document.getElementById('fBrand');BRANDS.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;bSel.appendChild(o);});
+  var bSel2=document.getElementById('fBatch');
+  Object.keys(STOCK_ITEMS.reduce(function(a,x){a[x.batch]=1;return a;},{})).forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;bSel2.appendChild(o);});
+})();
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

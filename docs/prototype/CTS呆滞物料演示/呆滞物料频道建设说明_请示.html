@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>呆滞物料售卖频道建设说明（请示）</title>
+<style>
+:root{--brand:#0b4f8a;--brand-dark:#083c69;--accent:#c8862a;--ink:#0f1b26;--soft:#46586a;--muted:#7b8a99;--line:#e3e8ee;--tint:#eaf1f8;}
+@page{size:A4;margin:12mm;}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:var(--ink);font-family:"Helvetica Neue",PingFang SC,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;font-size:11pt;line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{width:210mm;min-height:297mm;margin:18px auto;background:#fff;padding:13mm 14mm;box-shadow:0 4px 20px rgba(15,27,38,.12)}
+.topline{border-top:4px solid var(--brand);padding-top:8px;display:flex;justify-content:space-between;align-items:flex-start}
+.brand{color:var(--brand);font-weight:800;letter-spacing:2px;font-size:15pt;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:8pt;letter-spacing:.6px;font-weight:400;margin-top:3px}
+.tag{background:var(--tint);color:var(--brand);font-size:9pt;border:1px solid #cfdfee;border-radius:4px;padding:3px 10px;font-weight:600}
+h1{font-size:18pt;margin:16px 0 4px;color:var(--brand-dark);font-weight:700;letter-spacing:.5px}
+.sub{color:var(--soft);font-size:9.5pt;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;font-size:9pt;color:var(--muted);margin-bottom:14px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:11.5pt;color:var(--brand);margin:15px 0 6px;padding-left:9px;border-left:3px solid var(--accent);font-weight:700}
+p{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--brand-dark);font-weight:600;white-space:nowrap}
+td.k{background:#f8fafc;font-weight:600;width:22%;white-space:nowrap}
+ul,ol{margin:5px 0;padding-left:20px}
+li{margin:3px 0}
+.hl{color:#b3261e;font-weight:600}
+.ok{color:#3b6d11;font-weight:600}
+.note{background:#fdf3e3;border:1px solid #f0dcc0;border-radius:5px;padding:8px 12px;font-size:9pt;color:#7a5216;margin:10px 0}
+.ask{background:var(--tint);border:1px solid #cfdfee;border-radius:5px;padding:9px 14px;margin-top:12px}
+.ask h2{margin-top:0;border:0;padding:0}
+.ask ol{margin-bottom:0}
+.foot{margin-top:14px;border-top:1px solid var(--line);padding-top:7px;color:var(--muted);font-size:8pt;display:flex;justify-content:space-between}
+@media print{body{background:#fff;font-size:10.5pt;line-height:1.5}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}.topline{padding-top:6px}h1{font-size:17pt;margin:12px 0 3px}.sub{margin-bottom:9px}.meta{margin-bottom:10px;padding:5px 0}h2{margin:11px 0 5px}table{font-size:9pt}th,td{padding:4px 7px}p{margin:4px 0}.ask,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}.foot{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topline">
+<div class="brand">CTS 上海优电电子科技<small>上海優電電子科技有限公司 · Chinatech Corporation 上海分公司</small></div>
+<div class="tag">内部请示 · 一页纸</div>
+</div>
+
+<h1>呆滞物料售卖频道建设说明</h1>
+<p class="sub">官网新增 IC 等电子元器件呆滞物料售卖频道 — 布局方案与分期实施建议（演示原型已完成）</p>
+<div class="meta">
+<span>呈报：<b>公司领导</b></span>
+<span>呈报人：<b>嘉槟</b></span>
+<span>日期：<b>2026-11-23</b></span>
+<span>状态：<b>演示完成，待拍板</b></span>
+</div>
+
+<h2>一、背景与频道定位</h2>
+<p>公司官网现为<b>仪器代理展示站</b>（8 个品牌、39 项在售产品），另有 IC 等电子元器件呆滞物料上千种待盘活。两类业务属性不同：仪器是授权代理、长期供货；元器件是库存清理、现货特卖。若混入现有产品频道，会打乱品牌代理逻辑、稀释专业形象。</p>
+<p>建议在官网<b>新开一级频道"呆滞物料"</b>，与"产品"并列，复用现有页面组件与视觉体系，但使用独立的分类维度、字段和检索方式。定价方式统一为<span class="hl">询价确认，页面不公开单价</span>（呆滞物料价格随行就市，询价更稳妥）。</p>
+
+<h2>二、布局逻辑（已落地为演示原型）</h2>
+<table>
+<tr><th>位置</th><th>布局要点</th></tr>
+<tr><td class="k">导航 / 首页</td><td>顶部导航加"呆滞物料"入口；首页增设频道专区，展示高货值热门型号，形成引流入口。</td></tr>
+<tr><td class="k">列表页</td><td><b>表格视图为主</b>（型号/品牌/封装/批次/库存/货值/询价），卡片视图可切换。IC 采购靠型号精确找货，表格一屏可扫数十条，优于现有仪器卡片。筛选：品类 / 品牌 / 封装 / 货值档 / 库存状态 + 型号搜索 + 四种排序 + 分页。</td></tr>
+<tr><td class="k">详情页</td><td>复用现有"图库 + 规格表 + 询价框"结构，新增字段：批次年份、库存数量、货值档、物料状态、可替代型号、Datasheet；询价表单增加"需求数量 / 期望交期"。</td></tr>
+<tr><td class="k">上架策略</td><td>按批次/品类分批上架，先上来源清晰、数量明确的现货型号，验证效果后逐步放量至上千种，避免一次性铺开导致信息杂乱。</td></tr>
+</table>
+
+<h2>三、分期实施建议</h2>
+<table>
+<tr><th>阶段</th><th>工作内容</th><th>状态</th></tr>
+<tr><td class="k">一期<br/>演示验证</td><td>可点击原型：首页入口 + 列表页（筛选/搜索/排序/分页/视图切换）+ 详情页（规格字段/询价表单），全部走询价。已用库存台账 <b>DEMO.xlsx</b> 首批 <b>15 条</b>真实物料（TI/ADI 电源与电池管理 IC，合计 48,001 pcs）替换示例数据，供内部评审。<br/><span style="color:var(--muted)">说明：物料图为占位，封装/货值台账暂无数据，正式上线需补图并接实物数据。</span></td><td class="ok">已完成<br/>本次呈报</td></tr>
+<tr><td class="k">二期<br/>正式上线</td><td>公司拍板后：后台 Excel/CSV <b>批量导入</b>（上千条物料）+ 真实物料数据与实物图 + 询价表单对接后台，完成频道上线。</td><td>待拍板后启动</td></tr>
+<tr><td class="k">三期<br/>优化（可选）</td><td>SEO 优化、求购清单批量下载、询价记录管理与客户跟进。</td><td>视需要</td></tr>
+</table>
+
+<div class="note"><b>为什么批量导入放到二期：</b>上千条物料逐条录入不现实，导入模板需与真实 Excel 字段对齐；先确认频道架构与展示逻辑，再按公司最终物料表结构开发导入，避免返工。</div>
+
+<div class="ask">
+<h2>四、请示事项</h2>
+<ol>
+<li>是否同意按上述架构（并入 CTS 官网、独立一级频道、全部询价）建设？</li>
+<li>是否同意二期启动后台批量导入与询价对接？（正式上线必需）</li>
+<li>请指定呆滞物料数据源（Excel 台账 / ERP）及对接负责人，以便二期字段对齐。</li>
+</ol>
+</div>
+
+<div class="foot"><span>CTS 上海优电电子科技有限公司 · 内部资料</span><span>演示原型路径：CTS呆滞物料演示 /</span></div>
+
+</div>
+</body>
+</html>

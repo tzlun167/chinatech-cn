@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>物料详情 — 呆滞物料 · 上海優電 CTS</title>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/inventory.css"/>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand-mark" href="index.html"><span class="brand-name">CTS</span><span class="brand-sub">上海优电电子科技</span></a>
+<nav class="site-nav">
+<a href="index.html">关于我们</a><a href="#">品牌</a><a href="#">产品</a>
+<a class="nav-inventory" href="inventory.html">呆滞物料</a><a href="#contact">联系方式</a>
+</nav>
+<form class="header-search" action="inventory.html" method="get"><input type="search" placeholder="搜索型号 / 品牌" aria-label="搜索物料" name="q"/><button type="submit">搜索</button></form>
+</div></header>
+
+<main class="wrap" style="padding-top:32px;padding-bottom:64px">
+<div class="breadcrumb"><a href="index.html">首页</a> / <a href="inventory.html">呆滞物料</a> / <span id="crumbModel">—</span></div>
+
+<div class="detail-grid" style="margin-top:24px">
+<div>
+<div class="gallery-main"><span class="part-hero-glyph" id="partGlyph">IC</span></div>
+<div class="gallery-thumbs">
+<div class="part-thumb-sm" id="thumbGlyph">IC</div>
+<div class="part-thumb-sm">正面</div>
+<div class="part-thumb-sm">背面</div>
+<div class="part-thumb-sm">丝印</div>
+</div>
+<div class="notice notice-warn" style="margin-top:18px">演示说明：物料图片为占位示意，正式上线后替换为实物拍摄图（正面 / 背面 / 丝印特写）。封装与货值台账中暂无数据，标注为"待补充 / 待评估"。</div>
+</div>
+
+<div>
+<span class="detail-brand" id="detailBrand">—</span>
+<h1 class="detail-title" id="detailTitle" style="margin-top:6px">—</h1>
+<div class="detail-tags" id="detailTags"></div>
+<div class="detail-cats" style="margin-top:14px"><a class="chip" id="catChip" href="inventory.html">—</a></div>
+<div class="rich-text" style="margin-top:20px"><p id="detailDesc">—</p></div>
+
+<table class="spec-table"><tbody id="specBody"></tbody></table>
+
+<div class="inquiry-box">
+<h3>求购询价</h3>
+<p>此物料走询价确认，留下需求信息，我们将回复报价、交期与样品安排。</p>
+<form id="inquiryForm">
+<div class="form-grid">
+<div class="field"><label for="iq-name">称呼 *</label><input id="iq-name" name="name" required/></div>
+<div class="field"><label for="iq-email">Email *</label><input id="iq-email" type="email" name="email" required/></div>
+<div class="field"><label for="iq-phone">联络电话</label><input id="iq-phone" name="phone"/></div>
+<div class="field"><label for="iq-company">公司名称</label><input id="iq-company" name="company"/></div>
+<div class="field"><label for="iqQty">需求数量</label><input id="iqQty" name="qty"/></div>
+<div class="field"><label for="iq-valid">期望交期</label><input id="iq-valid" name="leadtime" placeholder="如 2 周内"/></div>
+<div class="field field-full"><label for="inquiryPre">询价内容 *</label><textarea id="inquiryPre" name="message" rows="4" required></textarea></div>
+</div>
+<p style="margin-top:16px"><button class="btn btn-brand" type="submit">送出询价</button></p>
+</form>
+<div class="form-ok" id="inquiryResult">演示提示：询价表单已提交（本地演示不会真实发送）。实际部署后数据将进入后台询价列表。</div>
+</div>
+</div>
+</div>
+
+<section class="section"><div class="section-head"><h2>相关物料</h2></div>
+<div class="product-grid" id="relatedGrid"></div>
+</section>
+</main>
+
+<footer class="site-footer" id="contact"><div class="wrap footer-grid">
+<div><h4>上海优电电子科技有限公司</h4><p>台湾中仪科技股份有限公司（Chinatech Corporation）上海分公司<br/>成立於 2005 年</p></div>
+<div><h4>联系方式</h4><p>电话：021-58133801<br/>邮箱：sales@cts-sh.cn（演示）</p></div>
+<div><h4>地址</h4><p>上海市浦东新区康桥镇<br/>康桥东路 1258 弄 10 号厂房</p></div>
+</div><div class="wrap copyright">© 2026 CTS 上海优电电子科技有限公司 · 呆滞物料频道为演示原型</div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/detail.js"></script>
+</body>
+</html>
