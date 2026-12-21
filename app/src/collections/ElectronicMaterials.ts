@@ -22,6 +22,9 @@ export const ElectronicMaterials: CollectionConfig = {
     defaultColumns: ['model', 'brand', 'category', 'package', 'stockQuantity', 'status'],
     description: '庫存特賣的 IC 與電子元器件，支援型號檢索、庫存數量與詢價。',
     listSearchableFields: ['model', 'brand', 'package', 'description'],
+    components: {
+      beforeList: ['/src/components/admin/MaterialsBatchImport#MaterialsBatchImport'],
+    },
   },
   access: {
     read: ({ req }) => {
