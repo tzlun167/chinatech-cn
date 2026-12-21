@@ -507,6 +507,10 @@ export interface ElectronicMaterial {
   tierRank?: number | null;
   stockQuantity: number;
   stockStatus: 'sufficient' | 'medium' | 'low';
+  /**
+   * 例：11/06 原庫存、11/09 新增。用於前台批次篩選。
+   */
+  batch?: string | null;
   description: string;
   specs?:
     | {
@@ -890,6 +894,7 @@ export interface ElectronicMaterialsSelect<T extends boolean = true> {
   tierRank?: T;
   stockQuantity?: T;
   stockStatus?: T;
+  batch?: T;
   description?: T;
   specs?:
     | T

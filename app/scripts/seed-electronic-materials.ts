@@ -19,6 +19,7 @@ type MaterialSeed = {
   model: string
   slug: string
   brand: string
+  batch: string
   category: ElectronicMaterial['category']
   package: string
   tier: ElectronicMaterial['tier']
@@ -71,6 +72,7 @@ const items: MaterialSeed[] = raw.map((r, i) => ({
   model: r.model,
   slug: slugify(r.model),
   brand: r.brand,
+  batch: r.batch,
   category: 'ic' as const,
   package: '待补充',
   tier: 'medium' as const,

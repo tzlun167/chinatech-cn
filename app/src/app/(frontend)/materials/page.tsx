@@ -28,7 +28,23 @@ type SearchParams = {
   pkg?: string
   tier?: string
   stock?: string
+  batch?: string
+  sort?: string
+  view?: string
   page?: string
+}
+
+const SORT_OPTIONS = [
+  { value: 'stock', label: '库存从多到少' },
+  { value: 'model', label: '型号 A→Z' },
+  { value: 'brand', label: '品牌 A→Z' },
+  { value: 'default', label: '推荐排序' },
+] as const
+
+type SortValue = (typeof SORT_OPTIONS)[number]['value']
+
+function isSort(value?: string): value is SortValue {
+  return SORT_OPTIONS.some((option) => option.value === value)
 }
 
 function isTier(value?: string): boolean {
@@ -49,6 +65,9 @@ export default async function MaterialsPage(props: {
   const packageName = (searchParams.pkg || '').trim()
   const tier = isTier(searchParams.tier) ? searchParams.tier : ''
   const stock = isStock(searchParams.stock) ? searchParams.stock : ''
+  const batch = (searchParams.batch || '').trim()
+  const sort: SortValue = isSort(searchParams.sort) ? searchParams.sort : 'stock'
+  const view = searchParams.view === 'cards' ? 'cards' : 'table'
   const page = Math.max(1, Number.parseInt(searchParams.page || '1', 10) || 1)
 
   const payload = await getPayloadClient()
@@ -59,6 +78,7 @@ export default async function MaterialsPage(props: {
   if (packageName) where.package = { equals: packageName }
   if (tier) where.tier = { equals: tier }
   if (stock) where.stockStatus = { equals: stock }
+  if (batch) where.batch = { equals: batch }
   if (query) {
     where.or = [
       { model: { like: query } },
@@ -68,13 +88,22 @@ export default async function MaterialsPage(props: {
     ]
   }
 
+  const sortClause =
+    sort === 'stock'
+      ? ['-stockQuantity', 'model']
+      : sort === 'model'
+        ? 'model'
+        : sort === 'brand'
+          ? ['brand', '-stockQuantity', 'model']
+          : ['hotRank', 'model']
+
   const [result, allMaterials] = await Promise.all([
     payload.find({
       collection: 'electronic-materials',
       where,
       limit: PAGE_SIZE,
       page,
-      sort: ['hotRank', 'model'],
+      sort: sortClause,
       depth: 1,
     }),
     payload.find({
@@ -85,6 +114,14 @@ export default async function MaterialsPage(props: {
       depth: 0,
     }),
   ])
+
+  const batches = [
+    ...new Set(
+      allMaterials.docs
+        .map((doc) => (doc as unknown as { batch?: string }).batch || '')
+        .filter(Boolean),
+    ),
+  ].sort()
 
   const brands = [...new Set(allMaterials.docs.map((doc) => doc.brand).filter(Boolean))] as string[]
   const packages = [...new Set(allMaterials.docs.map((doc) => doc.package).filter(Boolean))] as string[]
@@ -97,6 +134,9 @@ export default async function MaterialsPage(props: {
       pkg: packageName,
       tier,
       stock,
+      batch,
+      sort,
+      view,
       page,
       ...overrides,
     }
@@ -201,6 +241,14 @@ export default async function MaterialsPage(props: {
                 </option>
               ))}
             </select>
+            <select className="select-sm" name="batch" defaultValue={batch} aria-label="来源批次">
+              <option value="">全部批次</option>
+              {batches.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
             <button className="btn btn-brand btn-sm" type="submit">
               应用筛选
             </button>
@@ -225,12 +273,102 @@ export default async function MaterialsPage(props: {
         </div>
       </div>
 
-      <div className="result-meta">
-        共 {result.totalDocs} 个型号
-        {result.totalPages > 1 ? `（第 ${result.page ?? 1} / ${result.totalPages} 页）` : ''}
+      <div className="result-meta result-meta-row">
+        <span>
+          共 {result.totalDocs} 个型号
+          {result.totalPages > 1 ? `（第 ${result.page ?? 1} / ${result.totalPages} 页）` : ''}
+        </span>
+        <div className="result-controls">
+          <form className="filter-form" method="get" action="/materials">
+            <input type="hidden" name="q" value={query} />
+            <input type="hidden" name="cat" value={category} />
+            <input type="hidden" name="brand" value={brand} />
+            <input type="hidden" name="pkg" value={packageName} />
+            <input type="hidden" name="tier" value={tier} />
+            <input type="hidden" name="stock" value={stock} />
+            <input type="hidden" name="batch" value={batch} />
+            <input type="hidden" name="view" value={view} />
+            <select className="select-sm" name="sort" defaultValue={sort} aria-label="排序">
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <button className="btn btn-brand btn-sm" type="submit">
+              排序
+            </button>
+          </form>
+          <div className="view-toggle">
+            <Link
+              className={`view-btn${view === 'table' ? ' view-btn-active' : ''}`}
+              href={buildHref({ view: 'table', page: 1 })}
+              aria-label="表格视图"
+            >
+              表格
+            </Link>
+            <Link
+              className={`view-btn${view === 'cards' ? ' view-btn-active' : ''}`}
+              href={buildHref({ view: 'cards', page: 1 })}
+              aria-label="卡片视图"
+            >
+              卡片
+            </Link>
+          </div>
+        </div>
       </div>
 
-      {result.docs.length > 0 ? (
+      {result.docs.length > 0 && view === 'table' ? (
+        <div className="table-wrap">
+          <table className="stock-table">
+            <thead>
+              <tr>
+                <th>型号 / 品名功能</th>
+                <th>品牌</th>
+                <th>功能分类</th>
+                <th>来源批次</th>
+                <th>库存（pcs）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.docs.map((material) => {
+                const row = material as unknown as MaterialCardData & {
+                  batch?: string
+                  description?: string | null
+                  specs?: Array<{ label: string; value: string }>
+                }
+                const categoryLabel =
+                  CATEGORY_LABELS[row.category as keyof typeof CATEGORY_LABELS] || '—'
+                const functionalLabel =
+                  row.specs?.find((spec) => spec.label === '功能分类')?.value || ''
+                return (
+                  <tr key={row.id}>
+                    <td>
+                      <div className="model-cell">
+                        <Link href={`/materials/${row.slug}`} className="model-link">
+                          <strong>{row.model}</strong>
+                        </Link>
+                        {row.tier === 'high' ? <span className="minitag">高货值</span> : null}
+                      </div>
+                      <div className="sub-cell">{(row.description || '').split('。')[0]}</div>
+                    </td>
+                    <td>{row.brand}</td>
+                    <td>{functionalLabel || categoryLabel}</td>
+                    <td>{row.batch || '—'}</td>
+                    <td className="num">{(row.stockQuantity ?? 0).toLocaleString('zh-CN')}</td>
+                    <td>
+                      <Link className="row-link" href={`/materials/${row.slug}`}>
+                        询价 →
+                      </Link>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : result.docs.length > 0 ? (
         <div className="product-grid">
           {result.docs.map((material) => (
             <MaterialCard

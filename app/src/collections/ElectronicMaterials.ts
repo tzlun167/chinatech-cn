@@ -30,7 +30,7 @@ export const ElectronicMaterials: CollectionConfig = {
     },
     create: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => req.user?.role === 'admin',
   },
   versions: {
     drafts: true,
@@ -149,6 +149,13 @@ export const ElectronicMaterials: CollectionConfig = {
         { label: '庫存中等', value: 'medium' },
         { label: '庫存少量', value: 'low' },
       ],
+    },
+    {
+      name: 'batch',
+      type: 'text',
+      label: '來源批次',
+      index: true,
+      admin: { description: '例：11/06 原庫存、11/09 新增。用於前台批次篩選。' },
     },
     {
       name: 'description',
