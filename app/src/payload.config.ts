@@ -20,8 +20,15 @@ const dirname = path.dirname(filename)
 
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 // 對外網址用於 CORS／CSRF；同時保留本機維護入口，避免 localhost 請求被擋。
+// 2026-12-22：加 www 網域。extractJWT 會拿 Origin 比對這份白名單，缺 www 時從
+// www 進後台 POST（登出等）會被拒（400 No User）。nginx 已 301 www→apex，這裡是保險。
 const allowedOrigins = [
-  ...new Set([serverURL, 'http://localhost:3000', 'http://127.0.0.1:3000']),
+  ...new Set([
+    serverURL,
+    'https://www.chinatech-cn.com',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ]),
 ]
 
 export default buildConfig({
