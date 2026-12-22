@@ -27,11 +27,11 @@ const GUIDE: (string | number)[][] = [
   ['2', '存檔後交給管理者：npm run import:materials -- 檔案.xlsx（或 CSV）'],
 ]
 
-export async function GET() {
+export async function GET(request: Request) {
   const payload = await getPayload({ config })
 
-  // 需登入（任何後台使用者）才能下載
-  const { user } = await payload.auth({ headers: new Headers() })
+  // 需登入（任何後台使用者）才能下載；必須傳入原始 request.headers 才收得到 cookie
+  const { user } = await payload.auth({ headers: request.headers })
   if (!user) {
     return Response.json({ message: '未登入或登入已過期' }, { status: 401 })
   }
