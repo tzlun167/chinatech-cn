@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { sanitizeWhereEmptyIds } from '../hooks/sanitizeWhereEmptyIds'
+
 const tierRank: Record<string, number> = {
   high: 3,
   medium: 2,
@@ -34,6 +36,11 @@ export const ElectronicMaterials: CollectionConfig = {
     create: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => req.user?.role === 'admin',
+  },
+  // 2026-12-22：批量刪除勾選含空 id 時 where[id][in]='' → Postgres 500。
+  // beforeOperation 先濾空值，讓幽靈勾選變成查無文件，不再炸 500。
+  hooks: {
+    beforeOperation: [sanitizeWhereEmptyIds],
   },
   versions: {
     drafts: true,
