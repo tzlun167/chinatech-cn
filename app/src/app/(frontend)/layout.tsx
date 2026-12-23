@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import React from 'react'
 import Link from 'next/link'
 import './styles.css'
@@ -5,7 +6,11 @@ import { Analytics } from '@/components/Analytics'
 import { ContactEmail } from '@/components/ContactEmail'
 import { HeaderSearch } from '@/components/HeaderSearch'
 
-export const metadata = {
+const SITE_URL = 'https://chinatech-cn.com'
+
+export const metadata: Metadata = {
+  // 2026-12-23 SEO：metadataBase 讓各頁的 canonical 由相對路徑自動變絕對 URL
+  metadataBase: new URL(SITE_URL),
   title: {
     default: '上海优电电子科技有限公司 — 测试与量测仪器',
     template: '%s — 上海优电 CTS',
@@ -26,6 +31,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: '上海优电电子科技有限公司',
+                  alternateName: 'Chinatech Corporation 上海分公司',
+                  url: SITE_URL,
+                  foundingDate: '2005',
+                  description:
+                    '代理与经销美国、英国、瑞士、中国、台湾地区的高精密电子量测仪器与系统。',
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  url: SITE_URL,
+                  name: '上海优电电子科技有限公司',
+                  inLanguage: 'zh-CN',
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                },
+              ],
+            }),
+          }}
+        />
         <header className="site-header">
           <div className="wrap header-inner">
             <Link href="/" className="brand-mark">
