@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { notifyInquiry, rateLimitInquiry } from '../lib/inquiry-notify'
+
 /**
  * 詢價表單（F-09）
  * 前台可寫、後台可讀；不可由 API 讀取（防個資外洩）。
@@ -22,6 +24,11 @@ export const Inquiries: CollectionConfig = {
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => req.user?.role === 'admin',
+  },
+  // 2026-12-23：同 IP 頻率限制 + 新詢價自動寄信（未設 SMTP_HOST 只記 log）
+  hooks: {
+    beforeChange: [rateLimitInquiry],
+    afterChange: [notifyInquiry],
   },
   fields: [
     {

@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.93.0",
+    "@payloadcms/email-nodemailer": "^3.93.0",
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",
     "@payloadcms/translations": "3.93.0",

@@ -1,3 +1,4 @@
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { zhTw } from '@payloadcms/translations/languages/zhTw'
@@ -68,6 +69,21 @@ export default buildConfig({
     },
   }),
   sharp,
+  // 2026-12-23：詢價自動寄信。未設 SMTP_HOST 時用 Payload 預設（只 log 不寄）
+  email: process.env.SMTP_HOST
+    ? nodemailerAdapter({
+        defaultFromAddress: process.env.SMTP_FROM || 'noreply@chinatech-cn.com',
+        defaultFromName: '上海優電官網',
+        transportOptions: {
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT || 587),
+          secure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT) === 465,
+          auth: process.env.SMTP_USER
+            ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+            : undefined,
+        },
+      })
+    : undefined,
   cors: allowedOrigins,
   csrf: allowedOrigins,
   plugins: [],
