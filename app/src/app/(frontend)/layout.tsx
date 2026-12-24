@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   },
   description:
     '上海优电电子科技有限公司（Chinatech Corporation 上海分公司）成立于 2005 年，代理与经销美国、英国、瑞士、中国、台湾地区的高精密电子量测仪器与系统。',
+  // 2026-12-24：百度站長平台站點驗證
+  verification: {
+    other: {
+      'baidu-site-verification': 'codeva-ZdHuZ0Wc01',
+    },
+  },
 }
 
 const NAV = [
