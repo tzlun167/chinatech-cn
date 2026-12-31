@@ -81,6 +81,10 @@ export default buildConfig({
           auth: process.env.SMTP_USER
             ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
             : undefined,
+          // 2026-12-31：SMTP_HOST=localhost 時，Postfix 憑證是 mail.chinatech-cn.com、
+          // 主機名不符會讓 STARTTLS 握手失敗。loopback 連線不出主機，跳過憑證名稱驗證安全。
+          // 若未來 SMTP_HOST 改回遠端主機，此行應移除。
+          tls: { rejectUnauthorized: false },
         },
       })
     : undefined,
