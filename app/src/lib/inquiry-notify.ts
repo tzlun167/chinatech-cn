@@ -77,7 +77,7 @@ async function sendInquiryEmail(
   payload: Parameters<CollectionAfterChangeHook>[0]['req']['payload'],
   doc: InquiryDoc,
 ): Promise<void> {
-  const to = process.env.INQUIRY_NOTIFY_EMAIL || 'frank@chinatech.com.tw'
+  const to = process.env.INQUIRY_NOTIFY_EMAIL || 'frank@chinatech-cn.com'
   const productName = await lookupTitle(payload, 'products', doc.product)
   const materialName = await lookupTitle(payload, 'electronic-materials', doc.material)
   const item =

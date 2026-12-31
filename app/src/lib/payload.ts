@@ -12,7 +12,7 @@ export const SITE = {
   shortName: 'CTS',
   parent: '台湾中仪科技股份有限公司（Chinatech Corporation）',
   phone: '021-58133801',
-  email: 'frank@chinatech.com.tw',
+  email: 'frank@chinatech-cn.com',
   address: '上海市浦东新区康桥镇康桥东路 1258 弄 10 号厂房',
   url: process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
 }

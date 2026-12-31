@@ -10,7 +10,7 @@ export function ContactEmail() {
   const [email, setEmail] = useState('')
 
   useEffect(() => {
-    setEmail('frank@chinatech.com.tw')
+    setEmail('frank@chinatech-cn.com')
   }, [])
 
   return <span>{email}</span>
